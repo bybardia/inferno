@@ -2,7 +2,9 @@
 
 A 98-second descent through the nine circles of Dante's Hell, drawn live in the browser with [Three.js](https://threejs.org) and finished like an old oil painting.
 
-![Dante and Virgil on a cliff above the circles of Hell](docs/poster.jpg)
+**[Open the live page](https://bybardia.github.io/inferno/)** (15 MB, runs on your graphics card) or **[watch the film](https://bybardia.github.io/inferno/film/)** (720p video, 31 MB)
+
+[![Dante and Virgil on a cliff above the circles of Hell](docs/poster.jpg)](https://bybardia.github.io/inferno/)
 
 Everything is made by code. The figures, trees and rocks are sculpted as signed distance fields, and the soundtrack is synthesised from nothing. The verses are from Longfellow's 1867 translation.
 
