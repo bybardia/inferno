@@ -1,0 +1,10 @@
+import {bundle,serve,open} from './browser.mjs';
+await bundle('src/viewer.js','dist/dev/viewer.js');const s=await serve();const {b,p}=await open(s.url+'/tools/viewer.html',1600,900);await p.waitForFunction('window.ready',{timeout:30000});
+const out=process.argv[2],P=Math.PI;const shot=async(n,i,c)=>{await p.evaluate((i,c)=>show(i,c),i,c);await p.screenshot({path:`${out}/${n}.png`});};
+await shot('v_bodies',[{m:'body0'},{m:'body0',ry:P},{m:'body0',ry:P/2},{m:'body1'},{m:'body2'}],{w:1.6,h:2,y:.92});
+await shot('v_heroes',[{m:'dante',ry:P},{m:'virgil',ry:P},{m:'dante',ry:.4},{m:'virgil',ry:-.4},{m:'sage0'},{m:'hood0'},{m:'demon'}],{w:1.25,h:2,y:.92});
+await shot('v_luc',[{m:'lucifer'},{m:'lucifer',ry:.9}],{w:1.6,h:1.2,y:1.46,up:0});
+await shot('v_misc',[{m:'cerberus',ry:.5},{m:'tree0'},{m:'tree1'},{m:'rock0'},{m:'rock1'}],{w:5.5,h:6,y:2.4});
+await shot('v_cliff',[{m:'cliff',ry:P},{m:'cliff',ry:.6}],{w:20,h:10,y:-3,up:.4});
+const names=await p.evaluate('CLIP_NAMES');await shot('v_clips',names.map((c,i)=>({m:'body0',clip:c,t:.15,ry:.7})),{w:2.3,h:2.3,y:.8,cols:8});
+await b.close();s.close();

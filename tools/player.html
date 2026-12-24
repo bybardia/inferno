@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Inferno</title><meta name="claude:search" content="A 98-second animated descent through the nine circles of Dante's Hell, drawn live in 3D with Three.js and finished like an oil painting. Press play to watch with sound, jump between circles on the timeline, or pause on any frame.">
+<style>
+:root{color-scheme:dark;--gold:#e9bf6a;--bone:#eadcc0;--red:#d23a24;--ink:#070504}
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:var(--ink);color:var(--bone);font:19px/1.6 Almendra,Georgia,serif;overflow:hidden}
+#stage{position:fixed;inset:0;display:grid;place-items:center}
+#film{display:block;width:min(100vw,177.78vh);height:min(100vh,56.25vw);opacity:0;transition:opacity 1.4s}
+.ready #film,.playing #film,.awake #film,.ended #film{opacity:1}
+button,select{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:3px}
+#say{position:fixed;inset:auto 0 12vh;text-align:center;font-size:22px;padding:0 24px;transition:opacity .5s}
+.ready #say,.playing #say,.awake #say,.ended #say{opacity:0;pointer-events:none}.failed #say{opacity:1}
+#gate,#end{position:fixed;inset:auto 0 9vh;display:none;justify-items:center;gap:6px;text-align:center}
+.intro.ready #gate,.ended #end{display:grid}.ended #end{inset:auto 0 26vh}
+#go,#again{font-size:27px;line-height:1.4;padding:10px 40px 14px;color:var(--gold);background:rgba(7,5,4,.72);border:1px solid rgba(233,191,106,.55);border-radius:3px;transition:background .25s,color .25s}
+#go:hover,#again:hover{background:var(--gold);color:#1a0f06}
+#gate p{margin:0;font-size:17px;text-shadow:0 1px 6px #000,0 0 2px #000}
+#bar{position:fixed;inset:auto 0 0;padding:74px 26px 16px;background:linear-gradient(transparent,rgba(4,3,2,.80) 45%,rgba(4,3,2,.95));opacity:0;transition:opacity .35s;pointer-events:none}
+.awake:not(.intro) #bar{opacity:1;pointer-events:auto}body.playing:not(.awake){cursor:none}
+#line{position:relative;margin:0 0 6px}
+#track{height:22px;position:relative;cursor:pointer;touch-action:none}#track::before,#fill{content:"";position:absolute;inset:9px 0;height:3px;background:rgba(234,220,192,.28);border-radius:2px}#fill{background:var(--red);transform-origin:0 0;transform:scaleX(0)}
+#marks{position:absolute;inset:-24px 0 auto;height:26px;pointer-events:none}#marks button{position:absolute;transform:translateX(-50%);pointer-events:auto;font:16px/26px Uncial,serif;padding:0 7px;color:rgba(234,220,192,.75);transition:color .2s}#marks button:hover,#marks button.on{color:var(--gold)}
+#row{display:flex;align-items:center;gap:14px}#row button{width:40px;height:40px;display:grid;place-items:center}#row svg{width:23px;height:23px;fill:currentColor}#row button:hover{color:var(--gold)}
+#time{font-variant-numeric:tabular-nums;min-width:52px}#row .sp{flex:1}#q{background:#120c08;border:1px solid rgba(234,220,192,.25);border-radius:3px;padding:2px 10px 4px;font-size:16px}
+.i2{display:none}.playing #pp .i1{display:none}.playing #pp .i2{display:block}.muted #mute .i1{display:none}.muted #mute .i2{display:block}
+@media(max-width:640px){#bar{padding:40px 14px 10px}#marks button{font-size:12px;padding:0 3px}#go,#again{font-size:22px}#gate p{font-size:15px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<div id="stage"><canvas id="film" width="960" height="540" aria-label="A descent through the nine circles of Dante's Hell"></canvas></div>
+<p id="say" role="status">Opening the gate …</p>
+<div id="gate"><button id="go">Enter Hell</button><p>98 seconds, with sound</p></div>
+<div id="end"><button id="again">Descend again</button></div>
+<div id="bar"><div id="line"><div id="marks"></div><div id="track" role="slider" aria-label="Film time" aria-valuemin="0" aria-valuemax="98" aria-valuenow="0"><div id="fill"></div></div></div>
+<div id="row"><button id="pp" aria-label="Play"><svg class="i1" viewBox="0 0 24 24"><path d="M6 3.5v17l15-8.5z"/></svg><svg class="i2" viewBox="0 0 24 24"><path d="M5 4h5v16H5zM14 4h5v16h-5z"/></svg></button><span id="time">0:00</span><span class="sp"></span>
+<select id="q" aria-label="Picture quality"><option value="auto">Auto quality</option><option value="6">1080p</option><option value="4">720p</option><option value="2">540p</option><option value="0">360p</option></select>
+<button id="mute" aria-label="Mute"><svg class="i1" viewBox="0 0 24 24"><path d="M3 9v6h4l6 5V4L7 9zM16 8.2v7.6a4.2 4.2 0 0 0 0-7.6zM16 3.6v2.2a6.6 6.6 0 0 1 0 12.4v2.2a8.7 8.7 0 0 0 0-16.8z"/></svg><svg class="i2" viewBox="0 0 24 24"><path d="M3 9v6h4l6 5V4L7 9zM22 9.4 20.6 8 18 10.600 15.400 8 14 9.400 16.600 12 14 14.600 15.400 16 18 13.400 20.600 16 22 14.600 19.400 12z"/></svg></button>
+<button id="full" aria-label="Full screen"><svg viewBox="0 0 24 24"><path d="M4 4h6v2H6v4H4zM14 4h6v6h-2V6h-4zM4 14h2v4h4v2H4zM18 14h2v6h-6v-2h4z"/></svg></button></div></div>
+<!--DATA-->
+</body></html>

@@ -1,0 +1,19 @@
+# dependencies: npm install
+node_modules/
+
+# built pages and rendered films: too big for git (GitHub refuses files over 100 MB), publish them as a Release
+dist/
+
+# raw sculptures: tools/sculpt.mjs makes them again, assets/meshes.pack holds the same data
+assets/meshes/
+
+# unused copy of the soundtrack, the page uses score.mp3
+assets/score.m4a
+
+# local and private
+.env
+.env.*
+.claude/
+*.log
+.DS_Store
+Thumbs.db
