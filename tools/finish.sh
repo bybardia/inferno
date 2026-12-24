@@ -1,7 +1,0 @@
-# bash tools/finish.sh <segdir> <fixdir> <master.wav> : segments + corrected ranges + soundtrack -> dist/inferno.mp4 and the Twitter copy
-set -e; cd "$(dirname "$0")/.."; for f in "$1"/s??.mp4; do echo "file '$f'"; done > "$1/list.txt"; [ "$(wc -l < "$1/list.txt")" = 7 ] || { echo "segments missing"; exit 1; }
-# frame numbers: a = 1131..1430, b = 1521..2057
-ffmpeg -v error -y -f concat -safe 0 -i "$1/list.txt" -i "$2/a.mp4" -i "$2/b.mp4" -i "$3" -filter_complex "[0:v]split=3[p][q][r];[p]trim=end_frame=1131,setpts=PTS-STARTPTS[p1];[q]trim=start_frame=1431:end_frame=1521,setpts=PTS-STARTPTS[q1];[r]trim=start_frame=2058,setpts=PTS-STARTPTS[r1];[1:v]setpts=PTS-STARTPTS[a];[2:v]setpts=PTS-STARTPTS[b];[p1][a][q1][b][r1]concat=n=5:v=1,split[v1][v2];[3:a]asplit[s1][s2]" \
- -map "[v1]" -map "[s1]" -c:v libx264 -preset medium -crf 18 -profile:v high -pix_fmt yuv420p -r 30 -colorspace bt709 -color_primaries bt709 -color_trc bt709 -color_range tv -c:a aac -b:a 256k -metadata title="Inferno" -movflags +faststart dist/inferno.mp4 \
- -map "[v2]" -map "[s2]" -c:v libx264 -preset medium -b:v 6500k -maxrate 9000k -bufsize 14000k -profile:v high -pix_fmt yuv420p -r 30 -g 60 -colorspace bt709 -color_primaries bt709 -color_trc bt709 -color_range tv -c:a aac -b:a 192k -metadata title="Inferno" -movflags +faststart dist/inferno-twitter.mp4
-for f in dist/inferno.mp4 dist/inferno-twitter.mp4; do echo "$f $(ffprobe -v error -show_entries stream=codec_name,width,height,nb_frames:format=size,duration -of csv=p=0 $f | tr '\n' ' ')"; done
